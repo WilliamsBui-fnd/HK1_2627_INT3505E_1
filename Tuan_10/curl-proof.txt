@@ -1,3 +1,4 @@
+Bai 2 - curl: JWT, validation, security headers, rate limit
 JWT missing: 401 (expected 401)
 JWT valid + valid input: 201 (expected 201)
 Invalid input: 400 (expected 400)

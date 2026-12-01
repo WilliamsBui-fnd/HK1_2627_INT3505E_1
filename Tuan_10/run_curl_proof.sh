@@ -14,14 +14,16 @@ export DEMO_EMAIL="student@example.com"
 export DEMO_PASSWORD="local-proof-password-only"
 export FORCE_HTTPS=false
 export RATELIMIT_STORAGE_URI=memory://
+proof_port="${PROOF_PORT:-5011}"
 .venv/bin/flask --app app:create_app init-demo >/dev/null
-.venv/bin/flask --app app:create_app run --host 127.0.0.1 --port 5010 > "$temp_dir/server.log" 2>&1 &
+.venv/bin/flask --app app:create_app run --host 127.0.0.1 --port "$proof_port" > "$temp_dir/server.log" 2>&1 &
 server_pid=$!
 for _ in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20; do
-    if curl -s -o /dev/null http://127.0.0.1:5010/healthz; then break; fi
+    if curl -s -o /dev/null "http://127.0.0.1:$proof_port/healthz"; then break; fi
     sleep 0.2
 done
-base=http://127.0.0.1:5010
+base="http://127.0.0.1:$proof_port"
+echo "Bai 2 - curl: JWT, validation, security headers, rate limit"
 status=$(curl -s -o /dev/null -w '%{http_code}' -X POST "$base/api/orders" -H 'Content-Type: application/json' -d '{"item":"book","quantity":1}')
 echo "JWT missing: $status (expected 401)"
 [ "$status" = 401 ]

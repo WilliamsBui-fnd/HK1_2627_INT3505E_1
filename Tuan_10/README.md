@@ -23,7 +23,9 @@ python3 -m venv .venv
 sh run_curl_proof.sh | tee curl-proof.txt
 ```
 
-`run_curl_proof.sh` dùng SQLite tạm, tài khoản thử và cổng 5010; nó dọn dữ liệu và dừng server khi hoàn tất. File `curl-proof.txt` ghi trạng thái HTTP thực tế cho JWT, validation, headers, rate limit và metrics. Secret thử chỉ dùng cho localhost.
+`run_curl_proof.sh` dùng SQLite tạm, tài khoản thử và cổng 5011; nó dọn dữ liệu và dừng server khi hoàn tất. File `curl-proof.txt` ghi trạng thái HTTP thực tế cho JWT, validation, headers, rate limit và metrics. Secret thử chỉ dùng cho localhost.
+
+Để chụp bằng chứng lệnh chạy Bài 2 và Bài 3 trong một cửa sổ Terminal: `sh demo_screenshots.sh`. Ảnh dashboard 4 panel, trang Prometheus Targets (target `flask-api` ở trạng thái `UP`) và trang Rules (alert `ApiHighErrorRate`) chụp riêng trong trình duyệt.
 
 ## Bài 3: Prometheus và Grafana thật trên Intel Mac
 
