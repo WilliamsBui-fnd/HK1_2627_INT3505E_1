@@ -1,0 +1,7 @@
+Prometheus scrape: flask-api UP
+Grafana datasource: OK
+Panel: Rate (requests/s) - data present
+Panel: Errors (5xx %) - data present
+Panel: Duration p95 (seconds) - data present
+Panel: Requests by status - data present
+Alert rule: ApiHighErrorRate loaded

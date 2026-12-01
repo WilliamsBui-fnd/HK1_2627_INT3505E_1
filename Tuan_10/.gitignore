@@ -2,3 +2,4 @@
 .last-image
 backups/
 .venv/
+.local/

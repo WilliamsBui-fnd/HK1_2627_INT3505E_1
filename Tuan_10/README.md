@@ -25,6 +25,34 @@ sh run_curl_proof.sh | tee curl-proof.txt
 
 `run_curl_proof.sh` dùng SQLite tạm, tài khoản thử và cổng 5010; nó dọn dữ liệu và dừng server khi hoàn tất. File `curl-proof.txt` ghi trạng thái HTTP thực tế cho JWT, validation, headers, rate limit và metrics. Secret thử chỉ dùng cho localhost.
 
+## Bài 3: Prometheus và Grafana thật trên Intel Mac
+
+Đã kiểm tra bằng Prometheus 2.55.1 và Grafana OSS 11.3.1 dạng binary, không cần Docker. Tải một lần vào `.local/` (đã gitignore):
+
+```sh
+cd Tuan_10
+mkdir -p .local/downloads
+curl -fL -o .local/downloads/prometheus.tar.gz https://github.com/prometheus/prometheus/releases/download/v2.55.1/prometheus-2.55.1.darwin-amd64.tar.gz
+echo 'ba915f45b680566646fc824f2b9793dbcd2741c157a5a599be2cb4665b38b498  .local/downloads/prometheus.tar.gz' | shasum -a 256 -c
+tar -xzf .local/downloads/prometheus.tar.gz -C .local
+curl -fL -o .local/downloads/grafana.tar.gz https://dl.grafana.com/oss/release/grafana-11.3.1.darwin-amd64.tar.gz
+echo 'c348d8d6feb9b09d4b7e1a067efc20a8588702c2da63d19aadd446133a548c0b  .local/downloads/grafana.tar.gz' | shasum -a 256 -c
+tar -xzf .local/downloads/grafana.tar.gz -C .local
+```
+
+Chạy trên máy này:
+
+```sh
+sh start_local_monitoring.sh
+python3 verify_local_monitoring.py
+open http://127.0.0.1:3000/d/orders-red/orders-api-red
+# Chụp ảnh màn hình dashboard 4 panel sau khi mở.
+# Khi không cần xem nữa:
+sh stop_local_monitoring.sh
+```
+
+Các dịch vụ chỉ nghe trên localhost: API cổng 5010, Prometheus 9090, Grafana 3000. Script tạo mật khẩu thử ngẫu nhiên trong `.local/local.env` và traffic nhỏ 2 request mỗi 5 giây để dashboard luôn có dữ liệu. Grafana cho phép xem dashboard không đăng nhập từ localhost. Kết quả kiểm tra thực tế lưu ở `monitoring-proof.txt`.
+
 ## Chạy stack thật trên VM Ubuntu
 
 Máy cần Docker Engine + Compose plugin, DNS của `API_DOMAIN` trỏ về VM, và cổng 80/443 mở. Tạo `.env` từ `.env.example`, điền password/secret riêng. Dùng password PostgreSQL dạng chữ/số để URI trong Compose không cần URL-encode. `JWT_SECRET` tạo bằng `python3 -c 'import secrets; print(secrets.token_hex(32))'`. `.env`, backup và trạng thái deploy đã được gitignore.
@@ -53,4 +81,4 @@ sh backup_db.sh
 
 ## Giới hạn kiểm chứng hiện tại
 
-Máy làm bài chưa có Docker, Prometheus và Grafana. Unit tests và curl local đã chạy; Compose, Prometheus scrape thật, alert evaluation, dashboard Grafana và PNG export cần chạy trên VM/Docker. Không đưa ảnh mô phỏng thay cho ảnh Grafana thật.
+Prometheus scrape thật, dashboard Grafana 4 panel và alert rule đã được kiểm tra trên localhost. Stack Compose/VM và alert ở trạng thái firing chưa được kiểm tra; alert đang inactive vì không có lỗi 5xx. Ảnh PNG dashboard sẽ được chụp trực tiếp từ giao diện Grafana đang chạy.
