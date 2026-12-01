@@ -1,0 +1,14 @@
+groups:
+  - name: orders-api
+    rules:
+      - alert: ApiHighErrorRate
+        expr: |
+          sum(rate(flask_http_request_total{job="flask-api",status=~"5.."}[5m]))
+          /
+          clamp_min(sum(rate(flask_http_request_total{job="flask-api"}[5m])), 0.001) > 0.05
+          and sum(increase(flask_http_request_total{job="flask-api"}[5m])) >= 20
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Orders API 5xx rate above 5% with at least 20 requests"

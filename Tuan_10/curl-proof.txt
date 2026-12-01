@@ -1,0 +1,6 @@
+JWT missing: 401 (expected 401)
+JWT valid + valid input: 201 (expected 201)
+Invalid input: 400 (expected 400)
+Security header: Strict-Transport-Security: max-age=31556926; includeSubDomains
+Rate limit: 429 (expected 429)
+Metrics endpoint: 200 (expected 200)

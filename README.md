@@ -132,3 +132,9 @@ Security audit: [Tuan_6/SecurityAudit.md](Tuan_6/SecurityAudit.md).
 Tuần 7: Backend Service - Product API CRUD, Order/OrderItem, migrations, Docker Compose, health checks và pytest.
 
 Hướng dẫn chạy và kiểm tra: [Tuan_7/README.md](Tuan_7/README.md).
+
+---
+
+Tuần 10: Service Operation - CI/CD, JWT và rate limit, Prometheus metrics, Grafana dashboard và alert.
+
+Hướng dẫn chạy và kết quả kiểm tra: [Tuan_10/README.md](Tuan_10/README.md).
