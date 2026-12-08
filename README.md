@@ -138,3 +138,11 @@ Hướng dẫn chạy và kiểm tra: [Tuan_7/README.md](Tuan_7/README.md).
 Tuần 10: Service Operation - CI/CD, JWT và rate limit, Prometheus metrics, Grafana dashboard và alert.
 
 Hướng dẫn chạy và kết quả kiểm tra: [Tuan_10/README.md](Tuan_10/README.md).
+
+---
+
+Tuần 11-12: API Design Patterns - Phân tích Trello REST API, các pattern được sử dụng, anti-pattern và demo API thật.
+
+Bài phân tích và nguồn tham khảo: [Tuan_11_12/README.md](Tuan_11_12/README.md).
+
+Hướng dẫn demo và chụp ảnh từng bước: [Tuan_11_12/DEMO.md](Tuan_11_12/DEMO.md).
