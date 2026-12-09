@@ -1,0 +1,60 @@
+openapi: 3.0.3
+
+info:
+  title: Product API
+  version: 1.0.0
+
+paths:
+  /products:
+
+    get:
+      operationId: products.list_products
+      responses:
+        '200':
+          description: Danh sách sản phẩm
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Product'
+
+    post:
+      operationId: products.create_product
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductIn'
+      responses:
+        '201':
+          description: Tạo sản phẩm thành công
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
+
+components:
+  schemas:
+    ProductIn:
+      type: object
+      required: [name, price_cents]
+      additionalProperties: false
+      properties:
+        name:
+          type: string
+        price_cents:
+          type: integer
+          minimum: 0
+
+    Product:
+      type: object
+      required: [id, name, price_cents]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        price_cents:
+          type: integer
